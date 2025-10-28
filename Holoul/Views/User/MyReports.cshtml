@@ -1,0 +1,50 @@
+﻿@model List<Holoul.Models.FeedBack>
+
+@{
+    Layout = "_UserLayout";
+    ViewData["Title"] = "My Reports";
+}
+<link rel="stylesheet" href="~/css/MyRep.css">
+<h1>@ViewData["Title"]</h1>
+
+<h2>Messages and Responses</h2>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-bordered feedback-table">
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Message</th>
+                <th>Admin Reply</th>
+                <th>Sent Date</th>
+                <th>Reply Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var feedback in Model)
+            {
+                <tr>
+                    <td>@feedback.Subject</td>
+                    <td>@feedback.Message</td>
+                    <td>
+                        @if (feedback.IsReplied)
+                        {
+                            <span class="text-success">Replied: @feedback.ReplyMessage</span>
+                        }
+                        else
+                        {
+                            <span class="text-danger">Not replied yet</span>
+                        }
+                    </td>
+                    <td>@feedback.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@(feedback.RepliedAt.HasValue? feedback.RepliedAt.Value.ToString("yyyy-MM-dd HH:mm") : "—")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p class="text-muted">You haven't submitted any messages yet.</p>
+}

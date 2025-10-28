@@ -1,0 +1,68 @@
+﻿@model List<Holoul.ViewModel.AssignRoleViewModel>
+@{
+    ViewData["Title"] = "Manage User Roles";
+    Layout = "_AdminLayout";
+    var allRoles = ViewBag.AllRoles as List<string>;
+}
+<style>
+    #updateButton {
+        background: linear-gradient(135deg, #34495e, #2c3e50);
+        border: none;
+        color: #fff;
+        padding: 8px 16px;
+        font-size: 1rem;
+        border-radius: 5px;
+        transition: background 0.3s ease, transform 0.2s ease;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+
+        #updateButton:hover {
+            background: linear-gradient(135deg, #2c3e50, #1f2d3a);
+            transform: scale(1.02);
+            cursor: pointer;
+            color:white;
+        }
+
+        #updateButton:active {
+            transform: scale(0.98);
+        }
+
+
+ 
+</style>
+<h2>User Role Management</h2>
+
+<table class="table table-bordered">
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <form asp-action="AssignRole" method="post">
+            <tr>
+                <td>@user.Email</td>
+                <td>
+                        @foreach (var role in user.Roles)
+                        {
+                        <span class="badge bg-primary">@role</span>
+                        }
+                </td>
+                <td>
+                    <input type="hidden" name="userId" value="@user.UserId" />
+                    <select name="selectedRole" class="form-select">
+                        <option disabled selected>Choose Role</option>
+                        <option disabled selected>Choose role</option>
+                            @foreach (var role in allRoles)
+                            {
+                            <option value="@role">@role</option>
+                            }
+                    </select>
+                </td>
+                <td>
+                    <button id="updateButton" type="submit" class="btn btn-success">Update</button>
+                    @* <button type="submit" class="btn btn-success">Update</button> *@
+                </td>
+            </tr>
+            </form>
+        }
+    </tbody>
+
+</table>

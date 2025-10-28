@@ -1,0 +1,112 @@
+﻿@model IEnumerable<Holoul.Models.AspNetUser>
+
+@{
+    ViewData["Title"] = "Users";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<link rel="stylesheet" href="~/css/index-category.css" />
+<style>
+    .button-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .action-buttono,
+    .delete-buttond {
+        display: block;
+        width: 100%;
+        padding: 8px 12px;
+        text-align: center;
+        color: #fff;
+        font-size: 0.9em;
+        border: none;
+        border-radius: 5px;
+        text-decoration: none;
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .action-buttono {
+        background: linear-gradient(135deg, #34495e, #2c3e50);
+    }
+
+        .action-buttono:hover {
+            background: linear-gradient(135deg, #2c3e50, #1f2d3a);
+            transform: scale(1.02);
+            color:white;
+        }
+
+    .delete-buttond {
+        background: linear-gradient(135deg, #e74c3c, #c0392b);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+        .delete-buttond:hover {
+            background: linear-gradient(135deg, #c0392b, #a93226);
+            transform: scale(1.02);
+            color: white;
+        }
+</style>
+<h1>Users</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table table-responsive">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.FirstName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LastName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UserName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EmailConfirmed)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PhoneNumber)
+            </th>
+
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.FirstName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LastName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UserName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EmailConfirmed)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PhoneNumber)
+            </td>
+            
+            <td>
+                    <div class="button-stack">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="action-buttono">Edit</a>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="action-buttono">Details</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="delete-buttond">Delete</a>
+                    </div>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,61 @@
+﻿@model Holoul.Models.ProfileViewModel
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Profile";
+}
+
+<link rel="stylesheet" href="~/css/profile.css">
+
+<div class="profile-container">
+    <h1>@ViewData["Title"]</h1>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="profile-card">
+                <img src="~/img/nopp.jpg" alt="Profile Picture" class="profile-image">
+                <h3>@Model.FirstName @Model.LastName</h3>
+                <p>@Model.Email</p>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="profile-form">
+                <h2>Edit Profile Information</h2>
+                <form method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="form-group">
+                        <label asp-for="FirstName">UserName</label>
+                        <input asp-for="FirstName" class="form-control" value="@Model.FirstName" />
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="LastName">Family Name</label>
+                        <input asp-for="LastName" class="form-control" value="@Model.LastName" />
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Email">Email</label>
+                        <input asp-for="Email" class="form-control" value="@Model.Email" readonly />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary dashboard-btn">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

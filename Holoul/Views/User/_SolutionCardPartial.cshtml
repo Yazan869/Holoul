@@ -1,0 +1,49 @@
+﻿@model IEnumerable<Holoul.Models.Aisolution>
+
+@if (Model != null && Model.Any())
+{
+    @foreach (var solution in Model)
+    {
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+
+                @if (solution.AisolutionImages != null && solution.AisolutionImages.Any())
+                {
+                    var imagePath = solution.AisolutionImages.First().ImageBase64;
+                    <img src="@Url.Content("~/" + imagePath)" class="card-img-top" alt="Image" loading="lazy" />
+                }
+                else
+                {
+                    <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="No Image" />
+                }
+
+                <div class="card-body">
+                    <h5 class="card-title">@solution.Promot</h5>
+                    <p class="card-text text-preview">
+                        @(string.IsNullOrEmpty(solution.Text) ? "" : (solution.Text.Length > 200 ? solution.Text.Substring(0, 200) + "..." : solution.Text))
+                    </p>
+
+                    @if (!string.IsNullOrEmpty(solution.YouTubeVideoUrl))
+                    {
+                        <p class="card-text mt-2"><small class="text-muted">YouTube Video Url: @solution.YouTubeVideoUrl</small></p>
+                    }
+
+                    <p class="card-text"><small class="text-muted">Date: @solution.Date?.ToString("dd/MM/yyyy")</small></p>
+
+                    @if (solution.Catigory != null)
+                    {
+                        <p class="card-text"><small class="text-muted">Category: @solution.Catigory.CategoryName</small></p>
+                    }
+                </div>
+
+                <div class="card-footer text-center">
+                    <a href="@Url.Action("SolutionDetails", "User", new { id = solution.Id })" class="btn btn-primary">See More</a>
+                </div>
+            </div>
+        </div>
+    }
+}
+else
+{
+    <p>No more solutions</p>
+}

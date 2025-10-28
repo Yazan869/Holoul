@@ -1,0 +1,107 @@
+﻿@model IEnumerable<Holoul.Models.Aisolution>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<link rel="stylesheet" href="~/css/index-category.css" />
+
+<h1>All Problems Encountered by Users and Their Corresponding Solutions</h1>
+<style>
+    .action-button {
+        display: inline-block;
+        padding: 6px 12px;
+        margin-right: 5px;
+        margin-bottom:4px;
+        color: #fff;
+        background: linear-gradient(135deg, #34495e, #2c3e50);
+        border: none;
+        border-radius: 5px;
+        text-decoration: none;
+        font-size: 0.9em;
+        transition: background 0.3s ease;
+    }
+
+        .action-button:hover {
+            background: linear-gradient(135deg, #2c3e50, #1f2d3a);
+            text-decoration: none;
+            color: #fff;
+        }
+
+    .delete-button {
+        background: linear-gradient(135deg, #e74c3c, #c0392b);
+    }
+
+        .delete-button:hover {
+            background: linear-gradient(135deg, #c0392b, #a93226);
+        }
+</style>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Promot)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Text)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.YouTubeVideoUrl)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsAccept)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsSolve)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Date)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Catigory)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Promot)
+                </td>
+                <td>
+                    @{
+                        var shortText = item.Text?.Length > 50 ? item.Text.Substring(0, 50) + "..." : item.Text;
+                    }
+                    @shortText <a asp-action="Details" asp-route-id="@item.Id" style="color: #007bff; font-size: 0.85em;">Learn More</a>
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.YouTubeVideoUrl)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IsAccept)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IsSolve)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Date)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Catigory.CategoryName)
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="action-button">Edit</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="action-button">Details</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="action-button delete-button">Delete</a>
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>

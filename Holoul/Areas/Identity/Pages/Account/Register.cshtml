@@ -1,0 +1,92 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+@* <h1>@ViewData["Title"]</h1> *@
+<style>
+    #registerSubmit {
+        background: linear-gradient(135deg, #34495e, #2c3e50);
+        border: none;
+        color: #fff;
+        transition: background 0.3s ease, transform 0.2s ease;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+
+        #registerSubmit:hover {
+            background: linear-gradient(135deg, #2c3e50, #1f2d3a);
+            transform: scale(1.02);
+            cursor: pointer;
+        }
+
+        #registerSubmit:active {
+            transform: scale(0.98);
+        }
+
+    a#back-to-login {
+        color: #2980b9;
+        text-align:center;
+        text-decoration: underline;
+        font-size: 0.95rem;
+        display: inline-block;
+        margin-top: 0.5rem;
+        transition: color 0.2s ease-in-out;
+    }
+
+        a#back-to-login:hover {
+            color: #21618c;
+            cursor: pointer;
+        }
+</style>
+<div class="row">
+    <div class="col-md-4">
+        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+            <h2>Create a new account.</h2>
+            <hr />
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.FirstName" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                <label asp-for="Input.FirstName">First Name</label>
+                <span asp-validation-for="Input.FirstName" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.LastName" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                <label asp-for="Input.LastName">LastName</label>
+                <span asp-validation-for="Input.LastName" class="text-danger"></span>
+            </div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                <label asp-for="Input.Email">Email</label>
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
+                <label asp-for="Input.Password">Password</label>
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
+                <label asp-for="Input.ConfirmPassword">Confirm Password</label>
+                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+            </div>
+            <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">Register</button>
+            <div>
+                @* <p> *@
+                @*     <a id="forgot-password" asp-page="./ForgotPassword">Forgot your password?</a> *@
+                @* </p> *@
+                <p>
+                    <a id="back-to-login" asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">Back To Login Page</a>
+                </p>
+                @* <p> *@
+                @*     <a id="resend-confirmation" asp-page="./ResendEmailConfirmation">Resend email confirmation</a> *@
+                @* </p> *@
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

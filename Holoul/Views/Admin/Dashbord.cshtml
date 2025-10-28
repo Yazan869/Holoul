@@ -1,0 +1,141 @@
+﻿@model Holoul.ViewModel.DashboardViewModel
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+    <link rel="stylesheet" href="~/css/dash.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <meta name="description" content="Simple Dashboard" />
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Add fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Add icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <!-- Dashboard content -->
+        <div class="dashboard-container">
+            <!-- Stats cards -->
+            <div class="stats-grid">
+                <div class="stat-card gradient-card">
+                    <div class="stat-info">
+                        <p class="stat-title">Users</p>
+                        <h3 class="stat-value0">@Model.TotalUsers</h3>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>15%</span>
+                            <span class="period">Compared to last month</span>
+                        </div>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+
+                <div class="stat-card gradient-card">
+                    <div class="stat-info">
+                        <p class="stat-title">Feedback</p>
+                        <h3 class="stat-value">@Model.TotalFeedbacks</h3>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>12.5%</span>
+                            <span class="period">Compared to last month</span>
+                        </div>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="fas fa-comment"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tables section -->
+            <div class="tables-section">
+                <div class="section-title">
+                    <h2>Latest Data</h2>
+                </div>
+
+                <!-- Latest Users Table -->
+                <div class="data-card">
+                    <div class="data-header">
+                        <h3>Latest Users</h3>
+                        <a asp-controller="Users" asp-action="Index" class="view-all-btn">View All <i class="fas fa-chevron-left"></i></a>
+                    </div>
+                    <div class="data-table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Email</th>
+                                    <th>EmailConfirmed</th>
+                                    <th>PhoneNumber</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var user in Model.LatestUsers)
+                                {
+                                    <tr>
+                                        <td class="user-cell">
+                                            <div>
+                                                <p class="user-name">@user.FirstName @user.LastName</p>
+                                                <p class="user-role">@user.UserName</p>
+                                            </div>
+                                        </td>
+                                        <td>@user.Email</td>
+                                        <td>@(string.IsNullOrEmpty(user.Email) ? "No Email" : (user.EmailConfirmed ? "Confirmed" : "Unconfirmed"))</td>
+                                        <td>@(string.IsNullOrEmpty(user.PhoneNumber) ? "No Phone" : user.PhoneNumber)</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Latest Feedback Table -->
+                <div class="data-card">
+                    <div class="data-header">
+                        <h3>Latest Feedback</h3>
+                        <button class="view-all-btn">View All <i class="fas fa-chevron-left"></i></button>
+                    </div>
+                    <div class="data-table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Date</th>
+                                    <th>Subject</th>
+                                    <th>Is Replied</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var feedback in Model.Feedbacks)
+                                {
+                                <tr>
+                                    <td class="user-cell">
+                                        
+                                        <div>
+                                            <p class="user-name">@feedback.Name</p>
+                                        </div>
+                                    </td>
+                                    <td>@feedback.CreatedAt</td>
+                                    <td>@feedback.Subject</td>
+                                    <td>@feedback.IsReplied</td>
+                                </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

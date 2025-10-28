@@ -1,0 +1,60 @@
+﻿@model IEnumerable<Holoul.Models.Category>
+
+@{
+    Layout = "_UserLayout";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Home Solutions</title>
+    <link rel="stylesheet" href="~/css/Categories.css" asp-append-version="true" />
+    <script src="~/js/Cat.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content reveal-on-scroll">
+            <h1>Intelligent Solutions for Modern Homes</h1>
+            <p>We leverage artificial intelligence to solve everyday household problems with elegance and efficiency.</p>
+            <a asp-controller="User" asp-action="categories" class="btn-primary">Discover How</a>
+        </div>
+    </section>
+
+    <!-- Common Problems Section -->
+    <section class="section">
+        <h1 class="section-title reveal-on-scroll">Problem Categories</h1>
+        <p class="section-description reveal-on-scroll">Explore various categories of common issues to find tailored solutions.</p>
+
+        <div class="problems-grid">
+
+            @foreach (var category in Model)
+            {
+                <div class="problem-card reveal-on-scroll">
+
+                    <!-- ========== START: هذا هو الكود الجديد الذي يضيف الصورة ========== -->
+                    <img src="@category.CategoryImage" alt="@category.CategoryName" class="problem-card-image" />
+                    <!-- ========== END: هذا هو الكود الجديد الذي يضيف الصورة ========== -->
+                    <!-- قمنا بوضع المحتوى النصي داخل div جديد لتنسيق أفضل -->
+                    <div class="problem-card-content">
+                        <h2>@category.CategoryName</h2>
+                        <p>@category.Description</p>
+                        <a asp-controller="User" asp-action="SubmitAProblem" asp-route-category="@category.CategoryName" class="btn-secondary">Solve Now</a>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </section>
+
+    <!-- ... بقية محتوى الصفحة يبقى كما هو ... -->
+
+    <script src="script.js"></script>
+</body>
+</html>
